@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Video Generator</title>
+</head>
+<body>
+  <h1>AI Video Generator</h1>
+  <form id="videoForm">
+    <textarea id="prompt" placeholder="Enter your story"></textarea><br><br>
+    <button type="submit">Generate Video</button>
+  </form>
+
+  <h3>Output:</h3>
+  <video id="video" width="300" controls></video>
+
+  <script>
+    document.getElementById("videoForm").addEventListener("submit", async function(e){
+      e.preventDefault();
+      const prompt = document.getElementById("prompt").value;
+
+      const res = await fetch("https://your-server-url.onrender.com/generate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({prompt})
+      });
+
+      const data = await res.json();
+      document.getElementById("video").src = data.url;
+    });
+  </script>
+</body>
+</html>
